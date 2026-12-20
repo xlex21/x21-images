@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>X21 Images</title>
+  <meta name="description" content="Crea imágenes de marcador para la X21 League.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="X21 Images">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="icons/logo-256.png" alt="" class="topbar-logo">
+    <h1 id="viewTitle">X21 Images</h1>
+  </header>
+
+  <main id="main">
+    <!-- ============ INICIO ============ -->
+    <section id="view-home" class="view active" aria-label="Inicio">
+      <div id="backupBanner" class="banner hidden">
+        <span id="backupBannerText">Hace más de 7 días de tu última copia.</span>
+        <div class="banner-actions">
+          <button class="btn btn-small btn-accent" data-action="export">Exportar</button>
+          <button class="btn btn-small btn-ghost" id="backupBannerClose" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Crear marcador</h2>
+
+        <div class="field">
+          <label class="label">Foto de fondo</label>
+          <div class="row2">
+            <label class="btn btn-secondary file-btn">
+              <input type="file" id="bgInput" accept="image/*" hidden>
+              🖼️ Elegir foto
+            </label>
+            <button class="btn btn-secondary" id="useLastPhoto">↺ Usar la última foto</button>
+          </div>
+          <div id="bgPreviewWrap" class="bg-preview hidden">
+            <img id="bgPreview" alt="Foto de fondo elegida">
+            <button class="icon-btn bg-remove" id="bgRemove" aria-label="Quitar foto">✕</button>
+          </div>
+          <div class="seg" id="alignSeg" role="radiogroup" aria-label="Recorte de la foto">
+            <button data-v="left">Izquierda</button>
+            <button data-v="center" class="on">Centro</button>
+            <button data-v="right">Derecha</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Club local</label>
+          <button class="club-pick" id="homePick" data-side="home"></button>
+        </div>
+        <div class="field">
+          <label class="label">Club visitante</label>
+          <button class="club-pick" id="awayPick" data-side="away"></button>
+        </div>
+
+        <div class="field">
+          <label class="label" for="homeGoals">Goles del local <span class="hint">(un gol por línea: «Nombre minuto»)</span></label>
+          <textarea id="homeGoals" rows="3" placeholder="King 0'&#10;Cold 45+2'" autocapitalize="words" autocomplete="off" spellcheck="false"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="awayGoals">Goles del visitante</label>
+          <textarea id="awayGoals" rows="3" placeholder="B 20'&#10;B 93'" autocapitalize="words" autocomplete="off" spellcheck="false"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label class="label">Marcador</label>
+            <button class="chip" id="scoreAuto">Automático</button>
+          </div>
+          <div class="score-row">
+            <input type="number" inputmode="numeric" min="0" max="99" id="homeScore" value="0" aria-label="Goles local">
+            <span class="score-dash">–</span>
+            <input type="number" inputmode="numeric" min="0" max="99" id="awayScore" value="0" aria-label="Goles visitante">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="switch-row">
+            <span class="label">¿Hubo penaltis?</span>
+            <input type="checkbox" id="pensOn" class="switch">
+          </label>
+          <div id="pensPanel" class="pens hidden">
+            <div class="score-row">
+              <input type="number" inputmode="numeric" min="0" max="99" id="penHome" value="0" aria-label="Penaltis local">
+              <span class="score-dash gold">–</span>
+              <input type="number" inputmode="numeric" min="0" max="99" id="penAway" value="0" aria-label="Penaltis visitante">
+            </div>
+            <label class="label small" for="homeSeq">Tanda del local (opcional)</label>
+            <div class="seq-row">
+              <input type="text" id="homeSeq" placeholder="⚽ ⚽ ❌ ⚽ 🧤" autocomplete="off">
+              <div class="seq-btns" data-target="homeSeq">
+                <button data-e="⚽">⚽</button><button data-e="❌">❌</button><button data-e="🧤">🧤</button><button data-e="⌫" aria-label="Borrar">⌫</button>
+              </div>
+            </div>
+            <label class="label small" for="awaySeq">Tanda del visitante (opcional)</label>
+            <div class="seq-row">
+              <input type="text" id="awaySeq" placeholder="⚽ ❌ ⚽ ⚽" autocomplete="off">
+              <div class="seq-btns" data-target="awaySeq">
+                <button data-e="⚽">⚽</button><button data-e="❌">❌</button><button data-e="🧤">🧤</button><button data-e="⌫" aria-label="Borrar">⌫</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Formato</label>
+          <div class="seg" id="formatSeg" role="radiogroup" aria-label="Formato">
+            <button data-v="square" class="on">Cuadrado 1:1</button>
+            <button data-v="wide">Horizontal 16:9</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-secondary" id="btnPreview">👁️ Vista previa</button>
+          <button class="btn btn-accent" id="btnCreate">✨ Crear</button>
+          <button class="btn btn-secondary" id="btnSave">⬇️ Guardar</button>
+          <button class="btn btn-secondary" id="btnShare">📤 Compartir</button>
+        </div>
+
+        <div id="previewWrap" class="preview hidden">
+          <div class="preview-label" id="previewLabel">Vista previa</div>
+          <img id="previewImg" alt="Vista previa del marcador">
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Imágenes recientes</h2>
+        <button class="link-btn" data-goto="history">Ver todas</button>
+      </div>
+      <div id="recentGrid" class="grid"></div>
+    </section>
+
+    <!-- ============ HISTORIAL ============ -->
+    <section id="view-history" class="view" aria-label="Historial">
+      <div class="search">
+        <input type="search" id="historySearch" placeholder="Buscar por club…" autocomplete="off">
+      </div>
+      <div id="historyGrid" class="grid grid-history"></div>
+    </section>
+
+    <!-- ============ ESCUDOS ============ -->
+    <section id="view-crests" class="view" aria-label="Escudos">
+      <div class="card">
+        <h2 class="card-title">Añadir escudos</h2>
+        <p class="muted small">Elige uno o varios PNG (mejor con fondo transparente). El nombre se rellena con el del archivo y puedes corregirlo.</p>
+        <label class="btn btn-accent file-btn wide-btn">
+          <input type="file" id="crestInput" accept="image/png,image/*" multiple hidden>
+          ➕ Elegir escudos
+        </label>
+        <div id="pendingList" class="pending"></div>
+        <button class="btn btn-accent wide-btn hidden" id="savePending">💾 Guardar escudos</button>
+      </div>
+
+      <div class="section-head">
+        <h2>Clubes guardados <span class="count" id="clubCount">0</span></h2>
+      </div>
+      <div class="search">
+        <input type="search" id="clubSearch" placeholder="Buscar club…" autocomplete="off">
+      </div>
+      <div id="clubList" class="club-list"></div>
+
+      <div class="card">
+        <h2 class="card-title">Copia de seguridad</h2>
+        <p class="muted small" id="lastExportText">Aún no has hecho ninguna copia.</p>
+        <div class="row2">
+          <button class="btn btn-secondary" data-action="export">📦 Exportar copia</button>
+          <label class="btn btn-secondary file-btn">
+            <input type="file" id="importInput" accept="application/json,.json" hidden>
+            📥 Importar copia
+          </label>
+        </div>
+        <div class="note">
+          <strong>Aviso para iPhone:</strong> Safari puede borrar los datos de una web que no usas durante varios días (escudos e historial). Instala la app en la pantalla de inicio y haz una copia de vez en cuando; guárdala en Archivos o en la nube.
+          <div class="muted small" id="persistText"></div>
+        </div>
+      </div>
+      <p class="muted small center version">X21 Images · v1.0</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Navegación">
+    <button class="tab on" data-goto="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="tab" data-goto="history">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+      <span>Historial</span>
+    </button>
+    <button class="tab" data-goto="crests">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>
+      <span>Escudos</span>
+    </button>
+  </nav>
+
+  <div id="sheetRoot"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
